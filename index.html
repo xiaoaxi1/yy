@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>四级英语学习小游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- 游戏选择界面 -->
+        <div id="game-select-screen" class="screen active">
+            <div class="select-content">
+                <h1 class="main-title">四级英语学习小游戏</h1>
+                <p class="subtitle">选择一个游戏开始你的学习之旅</p>
+                
+                <div class="game-cards">
+                    <div class="game-card" onclick="selectGame('match')">
+                        <div class="game-icon">🎯</div>
+                        <h2>四级单词消消乐</h2>
+                        <p class="game-desc">真题语境版</p>
+                        <p class="game-detail">匹配单词与真题语境，在游戏中掌握四级高频词</p>
+                        <button class="play-btn">开始游戏</button>
+                    </div>
+                    
+                    <div class="game-card" onclick="selectGame('challenge')">
+                        <div class="game-icon">🚀</div>
+                        <h2>四级词汇无限挑战</h2>
+                        <p class="game-desc">填空选择模式</p>
+                        <p class="game-detail">无限出题，难度递进，挑战你的词汇极限</p>
+                        <button class="play-btn">开始游戏</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏1: 四级单词消消乐 -->
+        <div id="match-game-screen" class="screen">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToSelect()">← 返回</button>
+                <h2 class="game-title-small">四级单词消消乐·真题语境版</h2>
+                <div class="game-stats">
+                    <span id="match-score">得分: 0</span>
+                    <span id="match-timer">时间: 0s</span>
+                </div>
+            </div>
+            
+            <div class="match-board" id="match-board">
+                <!-- 6个方块将在这里动态生成 -->
+            </div>
+            
+            <div class="match-feedback" id="match-feedback"></div>
+            
+            <div class="match-controls">
+                <button class="control-btn" onclick="nextMatchRound()">下一关</button>
+                <button class="control-btn secondary" onclick="toggleTimer()">
+                    <span id="timer-btn-text">开启计时</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 游戏2: 四级词汇无限挑战 -->
+        <div id="challenge-game-screen" class="screen">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToSelect()">← 返回</button>
+                <h2 class="game-title-small">四级词汇无限挑战</h2>
+                <div class="game-stats">
+                    <span id="challenge-score">连对: 0</span>
+                    <span id="challenge-level">难度: 基础级</span>
+                </div>
+            </div>
+            
+            <div class="challenge-question" id="challenge-question">
+                <p class="question-text" id="question-text"></p>
+            </div>
+            
+            <div class="challenge-options" id="challenge-options">
+                <!-- 选项将在这里动态生成 -->
+            </div>
+            
+            <div class="challenge-feedback" id="challenge-feedback"></div>
+            
+            <div class="challenge-summary" id="challenge-summary" style="display: none;">
+                <h3>📚 词汇小总结</h3>
+                <div id="summary-content"></div>
+                <button class="control-btn" onclick="closeSummary()">继续挑战</button>
+            </div>
+        </div>
+
+        <!-- 通用反馈弹窗 -->
+        <div id="feedback-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-icon" id="modal-icon"></div>
+                <h3 id="modal-title"></h3>
+                <div id="modal-message"></div>
+                <button class="modal-btn" onclick="closeFeedbackModal()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
